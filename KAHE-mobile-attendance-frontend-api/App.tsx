@@ -1,10 +1,10 @@
 import { useHardwareBack } from './lib/use-hardware-back';
 import { readAuth, saveAuth } from './lib/auth-storage';
 import { useState, useEffect } from "react";
-import { Text, View } from "react-native";
+import { Platform, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView, initialWindowMetrics } from 'react-native-safe-area-context';
 import { StatusBar } from "expo-status-bar";
-import type { AuthSession, MobileTimetableSlot } from "./lib/api";
+import { logout, type AuthSession, type MobileTimetableSlot } from "./lib/api";
 import type { Screen, Role } from "./lib/navigation";
 import { styles } from "./styles";
 import { Header, Dock } from "./components/ui";
@@ -47,6 +47,19 @@ function AttendanceApp() {
       ? "faculty"
       : "student";
 
+  const handleSignOut = async () => {
+    try {
+      await logout(auth.token);
+    } catch {
+      // Clear local session even if the server token already expired or network fails.
+    }
+    await saveAuth(null);
+    setFacultyQrSlot(null);
+    setStudentQrSlot(null);
+    setScreen("home");
+    setAuth(null);
+  };
+
   if (studentQrSlot) return <SafeAreaView style={styles.safe}><StatusBar style="dark" /><View style={styles.frame}><StudentSession auth={auth} slot={studentQrSlot} onBack={() => setStudentQrSlot(null)} /></View></SafeAreaView>;
 
   return (
@@ -88,7 +101,14 @@ function AttendanceApp() {
           />
         )}
 
-        {screen === "profile" && <ProfileScreen auth={auth} onBack={() => setScreen("home")} />}
+        {screen === "profile" && (
+          <ProfileScreen
+            auth={auth}
+            role={role}
+            onBack={() => setScreen("home")}
+            onSignOut={Platform.OS === "web" && role === "faculty" ? handleSignOut : undefined}
+          />
+        )}
 
         {screen !== 'scanner' && <Dock role={role} screen={screen} onNavigate={setScreen} />}
 

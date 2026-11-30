@@ -30,7 +30,7 @@ vi.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView',
 vi.mock('expo-camera', () => ({ CameraView: 'CameraView', useCameraPermissions: () => [{ granted: true }, vi.fn()] }));
 vi.mock('../lib/api', () => ({
   AttendanceApiError: class AttendanceApiError extends Error { code = 'OUTSIDE_SCHEDULE'; },
-  submitProfessorScan: mocks.submit, login: vi.fn(),
+  submitProfessorScan: mocks.submit, login: vi.fn(), logout: vi.fn(),
 }));
 vi.mock('../lib/use-timetable', () => ({ useTimetable: () => ({ slots: mocks.slots, loading: false, error: '' }) }));
 vi.mock('../components/SessionCard', () => ({ SessionCard: 'SessionCard' }));

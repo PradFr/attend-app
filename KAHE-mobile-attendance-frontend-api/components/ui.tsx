@@ -127,7 +127,7 @@ export function Action({
   const getStyle = (pressed: boolean) => {
     if (kind === "plain") return [styles.actionPlain, pressed && styles.pressedState];
     if (kind === "secondary") return [styles.actionSecondary, pressed && styles.pressedState];
-    if (kind === "danger") return [styles.actionDanger, pressed && styles.pressedState];
+    if (kind === "danger") return [styles.actionDanger, disabled && styles.actionDisabled, pressed && styles.pressedState];
     return [styles.actionPrimary, disabled && styles.actionDisabled, pressed && styles.pressedState];
   };
 
