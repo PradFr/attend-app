@@ -66,7 +66,10 @@ export function UniversalScanner({ auth, role, onBack, expectedSessionId, embedd
       if (mounted.current) setOutcome({ kind: 'error', title: 'Attendance not confirmed', message: getErrorMessage(error), badge: 'NOT CONFIRMED' });
     } finally {
       // Faculty can scan the next pass immediately; students keep their result.
-      if (faculty && !awaitingConfirmation) locked.current = false;
+      if (faculty && !awaitingConfirmation) {
+        acceptScan.current(data);
+        locked.current = false;
+      }
       if (mounted.current) setBusy(false);
     }
   };
