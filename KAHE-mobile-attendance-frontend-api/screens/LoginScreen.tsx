@@ -17,15 +17,26 @@ export function LoginScreen({ onAuthenticated }: { onAuthenticated: (auth: AuthS
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const passwordInput = useRef<TextInput>(null);
-  const wide = useWindowDimensions().width >= 850;
   const scroll = useRef<ScrollView>(null);
+  const focusedField = useRef<'email' | 'password' | null>(null);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
+  const wide = useWindowDimensions().width >= 850;
+  const revealPassword = () => {
+    if (focusedField.current === 'password') scroll.current?.scrollToEnd({ animated: true });
+  };
   useEffect(() => {
-    const show = Keyboard.addListener('keyboardDidShow', () => setKeyboardVisible(true));
+    const show = Keyboard.addListener('keyboardDidShow', () => {
+      setKeyboardVisible(true);
+      revealPassword();
+    });
     const hide = Keyboard.addListener('keyboardDidHide', () => setKeyboardVisible(false));
     return () => { show.remove(); hide.remove(); };
   }, []);
-  const revealForm = () => { if (keyboardVisible) scroll.current?.scrollToEnd({ animated: true }); };
+  const focusField = (field: 'email' | 'password') => {
+    focusedField.current = field;
+    setFocused(field);
+    if (keyboardVisible && field === 'password') revealPassword();
+  };
 
   const handleLogin = async () => {
     if (loading) return;
@@ -37,19 +48,20 @@ export function LoginScreen({ onAuthenticated }: { onAuthenticated: (auth: AuthS
 
   return <SafeAreaView style={styles.safe}>
     <StatusBar style="dark" />
-    <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-      <ScrollView ref={scroll} onContentSizeChange={revealForm} onLayout={revealForm} keyboardShouldPersistTaps="handled" keyboardDismissMode="none" showsVerticalScrollIndicator={false}
-        contentContainerStyle={[styles.loginContainer, wide && styles.loginWide]}>
-        <View style={[styles.loginBrand, wide && styles.loginBrandWide]}>
+    <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : Platform.OS === 'android' ? 'height' : undefined}>
+      <ScrollView ref={scroll} style={{ flex: 1 }} onLayout={() => { if (keyboardVisible) revealPassword(); }} onContentSizeChange={() => { if (keyboardVisible) revealPassword(); }}
+        automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'} keyboardShouldPersistTaps="handled" keyboardDismissMode="none" showsVerticalScrollIndicator={false}
+        contentContainerStyle={[styles.loginContainer, wide && styles.loginWide, keyboardVisible && { justifyContent: 'flex-start', paddingTop: 12, paddingBottom: 24, gap: 12 }]}>
+        <View style={[styles.loginBrand, wide && styles.loginBrandWide, keyboardVisible && { padding: 14, gap: 0, minHeight: 0 }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-            {(!keyboardVisible || wide) && <View style={styles.loginCrest}><Image source={require('../assets/university-logo.png')} style={styles.loginCrestImage} resizeMode="contain" accessibilityLabel="Karpagam Academy of Higher Education logo" /></View>}
+            <View style={styles.loginCrest}><Image source={require('../assets/university-logo.png')} style={styles.loginCrestImage} resizeMode="contain" accessibilityLabel="Karpagam Academy of Higher Education logo" /></View>
             <View style={{ flex: 1 }}><Text style={styles.loginBrandLabel}>KARPAGAM ACADEMY</Text><Text style={styles.loginBrandLabel}>OF HIGHER EDUCATION</Text></View>
           </View>
-          <View style={{ gap: 14 }}>
+          {!keyboardVisible && <View style={{ gap: 14 }}>
             <Text style={[styles.loginBrandTitle, wide && styles.loginBrandTitleWide]}>Your campus.{ '\n' }Your day, in sync.</Text>
             <Text style={styles.loginBrandDescription}>Classes, check-ins and attendance. Everything you need for the day ahead.</Text>
-          </View>
-          {wide && <View style={{ gap: 18, paddingTop: 24 }}>
+          </View>}
+          {wide && !keyboardVisible && <View style={{ gap: 18, paddingTop: 24 }}>
             {([{ icon: 'calendar-outline', text: 'Your weekly timetable' }, { icon: 'qrcode-scan', text: 'Simple classroom check-ins' }, { icon: 'check-circle-outline', text: 'Attendance you can keep track of' }] as const).map(item =>
               <View key={item.text} style={styles.loginFeature}><MaterialCommunityIcons name={item.icon} size={20} color={colors.lime} /><Text style={styles.loginFeatureText}>{item.text}</Text></View>)}
           </View>}
@@ -69,14 +81,14 @@ export function LoginScreen({ onAuthenticated }: { onAuthenticated: (auth: AuthS
             <Text style={styles.fieldLabel}>University email</Text>
             <View style={[styles.inputContainer, focused === 'email' && styles.inputFocused]}>
               <MaterialCommunityIcons name="email-outline" size={19} color={colors.textSubtle} />
-              <TextInput value={email} onChangeText={setEmail} onFocus={() => { setFocused('email'); revealForm(); }} onBlur={() => setFocused(null)} autoCapitalize="none" autoCorrect={false}
+              <TextInput value={email} onChangeText={setEmail} onFocus={() => focusField('email')} onBlur={() => { focusedField.current = null; setFocused(null); }} autoCapitalize="none" autoCorrect={false}
                 autoComplete="email" accessibilityLabel="University email" keyboardType="email-address" returnKeyType="next" onSubmitEditing={() => passwordInput.current?.focus()}
                 placeholder="you@kahedu.edu.in" placeholderTextColor={colors.textSubtle} style={styles.textInput} />
             </View>
             <Text style={[styles.fieldLabel, { marginTop: 20 }]}>Password</Text>
             <View style={[styles.inputContainer, focused === 'password' && styles.inputFocused]}>
               <MaterialCommunityIcons name="lock-outline" size={19} color={colors.textSubtle} />
-              <TextInput ref={passwordInput} value={password} onChangeText={setPassword} onFocus={() => { setFocused('password'); revealForm(); }} onBlur={() => setFocused(null)} secureTextEntry={!showPassword}
+              <TextInput ref={passwordInput} value={password} onChangeText={setPassword} onFocus={() => focusField('password')} onBlur={() => { focusedField.current = null; setFocused(null); }} secureTextEntry={!showPassword}
                 accessibilityLabel="Password" autoComplete="current-password" returnKeyType="go" onSubmitEditing={() => void handleLogin()} placeholder="Enter your password" placeholderTextColor={colors.textSubtle} style={styles.textInput} />
               <Pressable accessibilityRole="button" accessibilityLabel={showPassword ? 'Hide password' : 'Show password'} onPress={() => setShowPassword(value => !value)} style={styles.passwordToggle}>
                 <MaterialCommunityIcons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={20} color={colors.textMuted} />
@@ -89,7 +101,7 @@ export function LoginScreen({ onAuthenticated }: { onAuthenticated: (auth: AuthS
             </Action></View>
             <View style={styles.helperRow}><MaterialCommunityIcons name="school-outline" size={17} color={colors.textMuted} /><Text style={styles.helperText}>Use the account provided by your institution.</Text></View>
           </View>
-          <Text style={styles.loginFooter}>Made for your campus. Ready for your day.</Text>
+          {!keyboardVisible && <Text style={styles.loginFooter}>Made for your campus. Ready for your day.</Text>}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

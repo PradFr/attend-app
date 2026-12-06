@@ -159,7 +159,7 @@ describe('login controls', () => {
     await act(async () => tree.root.findByProps({ accessibilityLabel: 'Hide password' }).props.onPress());
     expect(password().props.secureTextEntry).toBe(true);
     await act(async () => mocks.keyboard.keyboardDidShow());
-    expect(tree.root.findAllByType('Image' as any)).toHaveLength(0);
+    expect(text()).not.toContain('Your day, in sync.');
     expect(tree.root.findByType('KeyboardAvoidingView' as any).props.behavior).toBe('height');
     await act(async () => mocks.keyboard.keyboardDidHide());
     expect(tree.root.findAllByType('Image' as any)).toHaveLength(1);

@@ -1,6 +1,12 @@
 import { StyleSheet } from "react-native";
 import { colors } from "./theme";
 export const styles = StyleSheet.create({
+  batchTimetableCard: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 18, marginBottom: 12, borderRadius: 16, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
+  batchSessionCount: { fontSize: 13, color: colors.textMuted },
+  passwordVisibilityButton: { minWidth: 44, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  scanResultOverlay: { position: 'absolute', left: 12, right: 12, bottom: 12, borderRadius: 14, padding: 14, backgroundColor: colors.card, borderWidth: 2, flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  scanResultTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
+  scanResultMessage: { fontSize: 13, lineHeight: 19, color: colors.textMuted, marginTop: 4 },
   safe: { flex: 1, backgroundColor: colors.bg },
   frame: { flex: 1, width: '100%', maxWidth: 1040, alignSelf: 'center', backgroundColor: colors.bg },
   scroll: { flex: 1 },
@@ -10,11 +16,11 @@ export const styles = StyleSheet.create({
   pressedState: { opacity: 0.78, transform: [{ scale: 0.99 }] },
 
   // Header Bar
-  headerBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 22, paddingVertical: 16, backgroundColor: colors.bg, borderBottomWidth: 1, borderBottomColor: colors.border },
+  headerBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 8, backgroundColor: colors.bg, borderBottomWidth: 1, borderBottomColor: colors.border },
   headerLeft: { flexDirection: "row", alignItems: "center", gap: 10, flex: 1, minWidth: 0 },
   avatarBubble: { width: 44, height: 44, borderRadius: 16, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.primaryBorder },
   avatarText: { fontSize: 14, fontWeight: "800", color: colors.primary },
-  headerGreeting: { fontSize: 16, fontWeight: '700', letterSpacing: -0.4, color: colors.text },
+  headerGreeting: { fontSize: 15, fontWeight: '700', letterSpacing: -0.4, color: colors.text },
   headerRolePill: { flexDirection: "row", alignItems: "center", gap: 5, marginTop: 2 },
   liveIndicatorDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.primaryLight },
   headerRoleText: { fontSize: 9, letterSpacing: 1.5, color: colors.textMuted, fontWeight: '700' },
@@ -258,12 +264,6 @@ export const styles = StyleSheet.create({
   fieldLabel: { fontSize: 13, fontWeight: '600', color: colors.text, marginBottom: 8 },
   inputContainer: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.bg, borderRadius: 13, paddingHorizontal: 14, borderWidth: 1, borderColor: colors.border },
   textInput: { flex: 1, minHeight: 52, paddingVertical: 12, fontSize: 15, color: colors.text, minWidth: 0 },
-  batchTimetableCard: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 18, marginBottom: 12, borderRadius: 16, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
-  batchSessionCount: { fontSize: 13, color: colors.textMuted },
-  passwordVisibilityButton: { minWidth: 44, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  scanResultOverlay: { position: 'absolute', left: 12, right: 12, bottom: 12, borderRadius: 14, padding: 14, backgroundColor: colors.card, borderWidth: 2, flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
-  scanResultTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
-  scanResultMessage: { fontSize: 13, lineHeight: 19, color: colors.textMuted, marginTop: 4 },
   textInputSimple: {
     height: 50,
     backgroundColor: colors.bg,
@@ -523,8 +523,8 @@ export const styles = StyleSheet.create({
 
   // Shared visual language for the refreshed student and faculty screens.
   brandMark: { width: 42, height: 42, borderRadius: 14, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' },
-  headerLogoWrap: { width: 52, height: 52, borderRadius: 14, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
-  headerLogo: { width: 46, height: 46 },
+  headerLogoWrap: { width: 40, height: 40, borderRadius: 11, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
+  headerLogo: { width: 34, height: 34 },
   dockIconWrap: { paddingHorizontal: 13, paddingVertical: 4, borderRadius: 12 },
   dockIconActive: { backgroundColor: colors.primarySoft },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
