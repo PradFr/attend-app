@@ -1,25 +1,28 @@
 import type MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { AttendanceApiError } from "./lib/api";
 export const colors = {
-  primary: "#0D631B", // Karpagam Emerald
-  primaryLight: "#16A34A",
-  primarySoft: "#ECFDF5",
-  primaryBorder: "#A7F3D0",
-  secondary: "#0284C7",
-  secondarySoft: "#E0F2FE",
-  amber: "#D97706",
-  amberSoft: "#FEF3C7",
-  danger: "#DC2626",
-  dangerSoft: "#FEE2E2",
-  bg: "#F8FAFC", // Clean Slate 50 Canvas
+  // Darker shades of the university crest's dominant green (#367D44).
+  primary: "#205B2D",
+  primaryLight: "#347F45",
+  primarySoft: "#EDF4EA",
+  primaryBorder: "#CCDCC6",
+  secondary: "#396C89",
+  secondarySoft: "#EBF2F7",
+  amber: "#8A5A0B",
+  amberSoft: "#FFF3DA",
+  danger: "#B53D3A",
+  dangerSoft: "#FCECE9",
+  bg: "#F5F6F2",
   card: "#FFFFFF",
-  cardSubtle: "#F1F5F9",
-  text: "#0F172A", // Deep Slate 900
-  textMuted: "#64748B",
-  textSubtle: "#94A3B8",
-  border: "#E2E8F0",
-  borderSubtle: "#F1F5F9",
-  overlay: "rgba(15, 23, 42, 0.65)"
+  cardSubtle: "#F0F3EE",
+  text: "#1D302A",
+  textMuted: "#5D6B63",
+  textSubtle: "#65736B",
+  border: "#DFE6DD",
+  borderSubtle: "#EDF0E9",
+  overlay: "rgba(19, 35, 22, 0.58)",
+  forest: "#153D20",
+  lime: "#D6E8CD"
 };
 
 export const iconName = (name: React.ComponentProps<typeof MaterialCommunityIcons>["name"]) => name;

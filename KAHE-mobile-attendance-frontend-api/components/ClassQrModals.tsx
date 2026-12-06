@@ -56,7 +56,7 @@ export function FacultyClassQrModal({ auth, slot, visible, onClose }: { auth: Au
     <Text style={styles.passModalTitle}>{sessionName(slot)}</Text>
     <Text style={styles.passTimeText}>{formatAmPm(slot.startTime)} - {formatAmPm(slot.endTime)}</Text>
     <View style={styles.sessionTabs}>
-      {(['qr', 'scan'] as const).map(value => <Pressable accessibilityRole="tab" accessibilityState={{ selected: tab === value }} key={value} onPress={() => setTab(value)} style={[styles.sessionTab, { backgroundColor: tab === value ? colors.primary : colors.cardSubtle }]}><Text style={[styles.sessionTabText, { color: tab === value ? '#fff' : colors.text }]}>{value === 'qr' ? 'Classroom QR' : 'Scan student QR'}</Text></Pressable>)}
+      {(['qr', 'scan'] as const).map(value => <Pressable accessibilityRole="tab" accessibilityState={{ selected: tab === value }} aria-selected={tab === value} key={value} onPress={() => setTab(value)} style={[styles.sessionTab, { backgroundColor: tab === value ? colors.primary : colors.cardSubtle }]}><Text style={[styles.sessionTabText, { color: tab === value ? '#fff' : colors.text }]}>{value === 'qr' ? 'Classroom QR' : 'Scan student QR'}</Text></Pressable>)}
     </View>
     <ConfirmModal visible={warning} title="Outside scheduled time" message="This session has not started yet or has already ended. Display its QR anyway?" confirmText="Continue" onConfirm={() => { setWarning(false); setConfirmed(true); }} onCancel={onClose} />
     {loading ? <ActivityIndicator color={colors.primary} /> : sessionId && tab === 'scan'

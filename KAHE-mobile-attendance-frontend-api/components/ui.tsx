@@ -1,5 +1,5 @@
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getTabs, type Role, type Screen } from "../lib/navigation";
 import { colors, iconName } from "../theme";
@@ -55,12 +55,14 @@ export function ConfirmModal({
           <Text style={styles.confirmMessage}>{message}</Text>
           <View style={styles.confirmActionsRow}>
             <Pressable
+              accessibilityRole="button"
               onPress={onCancel}
               style={({ pressed }) => [styles.confirmButtonSecondary, pressed && styles.pressedState]}
             >
               <Text style={styles.confirmButtonSecondaryText}>{cancelText}</Text>
             </Pressable>
             <Pressable
+              accessibilityRole="button"
               onPress={onConfirm}
               style={({ pressed }) => [
                 styles.confirmButtonPrimary,
@@ -103,6 +105,7 @@ export function ResultModal({
           <Text style={styles.resultTitle}>{title}</Text>
           <Text style={styles.resultMessage}>{message}</Text>
           <Pressable
+            accessibilityRole="button"
             onPress={onClose}
             style={({ pressed }) => [styles.resultDoneButton, pressed && styles.pressedState]}
           >
@@ -132,7 +135,7 @@ export function Action({
   };
 
   return (
-    <Pressable onPress={onPress} disabled={disabled} style={({ pressed }) => getStyle(pressed)}>
+    <Pressable accessibilityRole="button" accessibilityState={{ disabled }} aria-disabled={disabled} onPress={onPress} disabled={disabled} style={({ pressed }) => [...getStyle(pressed), disabled && styles.actionDisabled]}>
       {children}
     </Pressable>
   );
@@ -168,23 +171,22 @@ export function Header({
   return (
     <View style={styles.headerBar}>
       <View style={styles.headerLeft}>
-        <Pressable onPress={onOpenProfile} style={styles.avatarBubble}>
-          <Text style={styles.avatarText}>{initials}</Text>
-        </Pressable>
+        <View style={styles.headerLogoWrap}>
+          <Image source={require('../assets/university-logo.png')} resizeMode="contain" style={styles.headerLogo} accessibilityLabel="Karpagam Academy of Higher Education logo" />
+        </View>
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text numberOfLines={1} style={styles.headerGreeting}>{name}</Text>
+          <Text numberOfLines={1} style={styles.headerGreeting}>KAHE Attendance</Text>
           <View style={styles.headerRolePill}>
-            <View style={styles.liveIndicatorDot} />
             <Text style={styles.headerRoleText}>
-              {role === "faculty" ? "Faculty" : "Student"}
+              {role === "faculty" ? "FACULTY PORTAL" : "STUDENT PORTAL"}
             </Text>
           </View>
         </View>
       </View>
 
       <View style={styles.headerRight}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Open profile" onPress={onOpenProfile} style={styles.headerIconBtn}>
-          <MaterialCommunityIcons name={iconName("account-cog-outline")} size={20} color={colors.textMuted} />
+        <Pressable accessibilityRole="button" accessibilityLabel={`Open profile for ${name}`} onPress={onOpenProfile} style={({ pressed }) => [styles.avatarBubble, pressed && styles.pressedState]}>
+          <Text style={styles.avatarText}>{initials}</Text>
         </Pressable>
 
       </View>
@@ -203,20 +205,20 @@ export function Dock({
 }) {
   return (
     <View style={styles.dockContainer}>
-      <View style={styles.dockPill}>
+      <View accessibilityRole="tablist" style={styles.dockPill}>
         {getTabs(role).map((tab) => {
           const active = screen === tab.screen;
           return (
             <Pressable
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
+              aria-selected={active}
+              accessibilityLabel={tab.label}
               key={tab.screen}
               onPress={() => onNavigate(tab.screen)}
               style={({ pressed }) => [styles.dockItem, active && styles.dockItemActive, pressed && styles.pressedState]}
             >
-              <MaterialCommunityIcons
-                name={tab.icon}
-                size={20}
-                color={active ? colors.primary : colors.textMuted}
-              />
+              <View style={[styles.dockIconWrap, active && styles.dockIconActive]}><MaterialCommunityIcons name={tab.icon} size={21} color={active ? colors.primary : colors.textMuted} /></View>
               <Text style={[styles.dockLabel, active && styles.dockLabelActive]}>{tab.label}</Text>
             </Pressable>
           );
@@ -240,12 +242,24 @@ export function ShortcutCard({
   onPress: () => void;
 }) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.shortcutCard, pressed && styles.pressedState]}>
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.shortcutCard, pressed && styles.pressedState]}>
       <View style={[styles.shortcutIconBubble, { backgroundColor: `${color}15` }]}>
         <MaterialCommunityIcons name={icon} size={22} color={color} />
       </View>
-      <Text style={styles.shortcutTitle}>{title}</Text>
-      <Text style={styles.shortcutSubtitle}>{subtitle}</Text>
+      <View style={{ flex: 1, minWidth: 0 }}><Text style={styles.shortcutTitle}>{title}</Text><Text style={styles.shortcutSubtitle}>{subtitle}</Text></View>
+      <MaterialCommunityIcons name="chevron-right" size={20} color={colors.textSubtle} />
     </Pressable>
   );
+}
+
+export function EmptyState({ icon, title, description }: {
+  icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"];
+  title: string;
+  description: string;
+}) {
+  return <View style={styles.emptyCard}>
+    <View style={[styles.brandMark, { width: 52, height: 52, borderRadius: 18 }]}><MaterialCommunityIcons name={icon} size={26} color={colors.primary} /></View>
+    <Text style={styles.emptyCardTitle}>{title}</Text>
+    <Text style={styles.emptyCardSub}>{description}</Text>
+  </View>;
 }

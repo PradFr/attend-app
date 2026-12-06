@@ -120,7 +120,7 @@ export function UniversalScanner({ auth, role, onBack, expectedSessionId, embedd
         </View>
       </View>}
     </View>
-    {!faculty && <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: confirmed, disabled: busy }} disabled={busy} onPress={() => setConfirmed(value => !value)} style={styles.presenceCheckbox}>
+    {!faculty && <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: confirmed, disabled: busy }} aria-checked={confirmed} aria-disabled={busy} disabled={busy} onPress={() => setConfirmed(value => !value)} style={styles.presenceCheckbox}>
       <MaterialCommunityIcons name={confirmed ? 'checkbox-marked' : 'checkbox-blank-outline'} size={26} color={colors.primary} />
       <Text style={styles.presenceText}>I confirm I am physically present in the class I scan.</Text>
     </Pressable>}

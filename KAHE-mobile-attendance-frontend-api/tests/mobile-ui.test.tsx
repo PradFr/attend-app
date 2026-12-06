@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   slots: [] as any[],
 }));
 vi.mock('react-native', () => ({
+  useWindowDimensions: () => ({ width: 390, height: 844 }),
   ActivityIndicator: 'ActivityIndicator', Image: 'Image', KeyboardAvoidingView: 'KeyboardAvoidingView',
   Pressable: 'Pressable', ScrollView: 'ScrollView', Text: 'Text', TextInput: 'TextInput', View: 'View',
   Modal: 'Modal', Platform: { OS: 'android' }, Linking: { openSettings: vi.fn() },

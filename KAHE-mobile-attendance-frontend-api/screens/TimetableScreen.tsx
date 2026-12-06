@@ -2,13 +2,13 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { timetableBatches, timetableForDay } from '../lib/timetable';
 import { useHardwareBack } from '../lib/use-hardware-back';
 import { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import type { AuthSession, MobileTimetableSlot } from '../lib/api';
 import type { Role, Screen } from '../lib/navigation';
 import { useTimetable } from '../lib/use-timetable';
 import { colors, WEEK_DAYS } from '../theme';
 import { styles } from '../styles';
-import { Back } from '../components/ui';
+import { Back, EmptyState } from '../components/ui';
 import { SessionCard } from '../components/SessionCard';
 
 export function TimetableScreen({ auth, role, onOpenStudentQr, onOpenFacultyQr, onBack }: {
@@ -51,9 +51,10 @@ export function TimetableScreen({ auth, role, onOpenStudentQr, onOpenFacultyQr, 
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, flexShrink: 0 }} contentContainerStyle={styles.daySelectorBar}>
       {WEEK_DAYS.map(day => <Pressable accessibilityRole="button" key={day.day} onPress={() => setSelectedDay(day.day)} accessibilityState={{ selected: selectedDay === day.day }} style={[styles.dayButton, selectedDay === day.day && styles.dayButtonActive]}><Text style={[styles.dayButtonText, selectedDay === day.day && styles.dayButtonTextActive]}>{day.name}</Text></Pressable>)}
     </ScrollView>
-    {loading && <Text style={styles.loadingText}>Loading sessions...</Text>}
+    <View style={styles.sectionHeaderRow}><Text accessibilityRole="header" style={styles.sectionHeading}>{WEEK_DAYS.find(day => day.day === selectedDay)?.full}</Text><View style={styles.sessionTimeRow}><MaterialCommunityIcons name="calendar-outline" size={15} color={colors.textMuted} /><Text style={styles.sessionTimeText}>{loading ? 'Loading' : `${filtered.length} ${filtered.length === 1 ? 'session' : 'sessions'}`}</Text></View></View>
+    {loading && <ActivityIndicator color={colors.primary} style={{ padding: 24 }} />}
     {!!error && <Text accessibilityRole="alert" style={styles.errorBannerText}>{error}</Text>}
     {filtered.map(slot => <SessionCard key={slot.id} slot={slot} student={student} onPress={() => student ? onOpenStudentQr(slot) : onOpenFacultyQr(slot)} />)}
-    {!loading && !filtered.length && <View style={styles.emptyCard}><Text style={styles.emptyCardTitle}>No sessions on {WEEK_DAYS.find(day => day.day === selectedDay)?.full}</Text></View>}
+    {!loading && !filtered.length && <EmptyState icon="calendar-blank-outline" title="Nothing scheduled" description="No classes for this day. Choose another day to see your schedule." />}
   </ScrollView>;
 }

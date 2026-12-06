@@ -59,7 +59,7 @@ describe('web faculty sign out', () => {
     await render(<ProfileScreen auth={auth} role="faculty" onBack={vi.fn()} onSignOut={onSignOut} />);
     expect(text()).toContain('Sign out');
     const signOutBtn = tree.root.findAllByType('Pressable' as any).find(item =>
-      JSON.stringify(item.props.children).includes('Sign out')
+      item.findAllByType('Text' as any).some(label => label.props.children === 'Sign out')
     );
     expect(signOutBtn).toBeDefined();
     await act(async () => {

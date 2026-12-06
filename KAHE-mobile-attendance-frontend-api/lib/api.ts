@@ -5,7 +5,7 @@ import { withTimeout } from './scanning';
 function getDefaultApiUrl(): string {
   const configured = process.env.EXPO_PUBLIC_API_URL;
   if (configured) return normalizeApiUrl(configured);
-  return 'https://189.72.146.93/api/v1';
+  return 'https://attendance.ourcareergrowth.com/api/v1';
 }
 
 export const API_BASE_URL = getDefaultApiUrl();

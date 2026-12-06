@@ -1,3 +1,4 @@
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useEffect, useState } from 'react';
 import { AppState, Pressable, ScrollView, Text, View } from 'react-native';
 import { getSlotContext, type AuthSession, type MobileTimetableSlot, type SessionContext } from '../lib/api';
@@ -28,12 +29,12 @@ export function StudentSession({ auth, slot, onBack }: { auth: AuthSession; slot
   }, [auth.token, slot.id, revision]);
   const marked = context?.attendanceStatus === 'MARKED';
   return <View style={{ flex: 1 }}>
-    <View style={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }}>
+    <View style={{ paddingHorizontal: 22, paddingTop: 12, paddingBottom: 8, gap: 10 }}>
       <Back onPress={onBack} />
-      <Text numberOfLines={2} style={{ color: colors.text, fontSize: 18, fontWeight: '700', marginTop: 8 }}>{sessionName(slot)}</Text>
+      <Text numberOfLines={2} style={styles.timetableCardTitle}>{sessionName(slot)}</Text>
       <AttendanceBadge status={context?.attendanceStatus} />
       <View style={styles.sessionTabs}>
-        {(['scan', 'pass'] as const).map(value => <Pressable accessibilityRole="tab" accessibilityState={{ selected: value === tab }} key={value} onPress={() => setTab(value)} style={[styles.sessionTab, { backgroundColor: tab === value ? colors.primary : colors.cardSubtle }]}><Text style={[styles.sessionTabText, { color: tab === value ? '#fff' : colors.text }]}>{value === 'scan' ? 'Scan classroom QR' : 'My QR'}</Text></Pressable>)}
+        {(['scan', 'pass'] as const).map(value => <Pressable accessibilityRole="tab" accessibilityState={{ selected: value === tab }} aria-selected={value === tab} key={value} onPress={() => setTab(value)} style={[styles.sessionTab, { backgroundColor: tab === value ? colors.primary : colors.cardSubtle }]}><Text style={[styles.sessionTabText, { color: tab === value ? '#fff' : colors.text }]}>{value === 'scan' ? 'Scan classroom QR' : 'My QR'}</Text></Pressable>)}
       </View>
     </View>
     {error ? <ScrollView contentContainerStyle={styles.screenContent}><Text accessibilityRole="alert" style={styles.errorBannerText}>{error}</Text><Action onPress={() => setRevision(value => value + 1)}><Text style={styles.actionPrimaryText}>Retry connection</Text></Action></ScrollView>
