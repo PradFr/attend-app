@@ -71,7 +71,7 @@ describe('faculty scanner', () => {
     await render(<UniversalScanner auth={auth} role="faculty" onBack={vi.fn()} />);
     const camera = tree.root.findByType('CameraView' as any);
     await detect(qr('one'));
-    expect(text()).toContain('Student marked present');
+    expect(text()).toContain('Attendance marked for Student One');
     expect(text()).toContain('Student One');
     expect(tree.root.findByType('CameraView' as any)).toBe(camera);
     expect(text()).not.toContain('Scan another code');

@@ -50,7 +50,7 @@ export function UniversalScanner({ auth, role, onBack, expectedSessionId, embedd
         setPhase('QR detected. Recording student attendance...');
         const result = await submitProfessorScan(auth.token, qr.sessionId, data, confirmOutsideSchedule);
         if (result.decision !== 'ACCEPT') throw new Error(result.decisionReason || 'Attendance was not recorded.');
-        if (mounted.current) setOutcome({ kind: 'success', title: 'Student marked present', message: result.studentName + (result.enrollmentId ? ' · ' + result.enrollmentId : '') + '. Attendance is saved.', badge: 'PRESENT' });
+        if (mounted.current) setOutcome({ kind: 'success', title: 'Attendance marked for ' + result.studentName, message: result.enrollmentId ? result.enrollmentId + ' · Attendance saved.' : 'Attendance saved.', badge: 'PRESENT' });
       } else {
         if (qr.type !== 'SESSION_BROADCAST') throw new Error('This is a student pass. Scan the QR shown on the classroom screen.');
         const flow = await getStudentFlow(auth.token, qr.sessionId);
